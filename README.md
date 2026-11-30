@@ -7,3 +7,10 @@ python -m venv .venv
 pip install -r requirements.txt
 python run.py
 ```
+
+| Acceso | Correo | Contraseña |
+|---|---|---|
+| Paciente | paciente@clinica.com | paciente123 |
+| Doctor(a) | doctor@clinica.com | doctor123 |
+| Administrador | admin@clinica.com | admin123 |
+
