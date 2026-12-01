@@ -40,7 +40,7 @@ def _citas_por_mes(n=6):
     return [(MESES[m - 1].capitalize(), c.get((y, m), 0)) for y, m in _meses_atras(n)]
 
 
-# ------------------------------------------------------------------ Inicio
+
 @bp.route("/")
 def inicio():
     hoy = date.today()
@@ -60,7 +60,7 @@ def inicio():
                            meses=_citas_por_mes(), por_estado=por_estado, hoy=hoy)
 
 
-# ------------------------------------------------------------------ Usuarios
+
 @bp.route("/usuarios")
 def usuarios():
     rol = request.args.get("rol", "")
@@ -189,7 +189,7 @@ def usuario_eliminar(uid):
     return redirect(url_for("admin.usuarios"))
 
 
-# ------------------------------------------------------------------ Pacientes (sin datos clínicos)
+
 @bp.route("/pacientes")
 def pacientes():
     q = request.args.get("q", "").strip()
@@ -211,7 +211,7 @@ def paciente_estado(pid):
     return redirect(request.referrer or url_for("admin.pacientes"))
 
 
-# ------------------------------------------------------------------ Citas
+
 @bp.route("/citas")
 def citas():
     estado = request.args.get("estado", "")
@@ -238,7 +238,7 @@ def cita_estado(cid):
     return redirect(request.referrer or url_for("admin.citas"))
 
 
-# ------------------------------------------------------------------ Reportes
+
 @bp.route("/reportes")
 def reportes():
     citas = Cita.query.all()
@@ -284,7 +284,7 @@ def exportar(que):
                     headers={"Content-Disposition": f"attachment; filename={que}_{date.today().isoformat()}.csv"})
 
 
-# ------------------------------------------------------------------ Bitácora
+
 @bp.route("/bitacora")
 def bitacora():
     modulo = request.args.get("modulo", "")
@@ -296,7 +296,7 @@ def bitacora():
     return render_template("admin/bitacora.html", page=page, modulo=modulo, modulos=sorted(modulos))
 
 
-# ------------------------------------------------------------------ Configuración
+
 CONFIG_CAMPOS = [
     ("clinica_nombre", "Nombre de la clínica", "Cristel"),
     ("clinica_subtitulo", "Subtítulo", "Odontología"),
@@ -324,7 +324,7 @@ def configuracion():
     return render_template("admin/configuracion.html", campos=CONFIG_CAMPOS, valores=valores)
 
 
-# ------------------------------------------------------------------ Reporte administrativo por paciente
+
 @bp.route("/pacientes/<int:pid>/reporte")
 def reporte_paciente(pid):
     from app.clinico.reportes import resumen
