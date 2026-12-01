@@ -1,5 +1,4 @@
-# Despliegue automático en Render (Blueprint).
-# Crea el servicio web y una base PostgreSQL gratuita, y los conecta con DATABASE_URL.
+
 services:
   - type: web
     name: clinica-dental
