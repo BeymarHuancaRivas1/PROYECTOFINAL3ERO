@@ -1,14 +1,4 @@
--- Base de datos del Sistema de Gestión Clínica Odontológica «Cristel Odontología»
--- Motor: PostgreSQL · 10 tablas · datos de demostración ficticios
--- Uso: psql "URL_DE_LA_BASE" -f clinica_dental_postgresql.sql
 
---
--- PostgreSQL database dump
---
-
-
--- Dumped from database version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
--- Dumped by pg_dump version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -25,9 +15,7 @@ SET default_tablespace = '';
 
 SET default_table_access_method = heap;
 
---
--- Name: actividad; Type: TABLE; Schema: public; Owner: -
---
+
 
 CREATE TABLE public.actividad (
     id integer NOT NULL,
@@ -38,9 +26,7 @@ CREATE TABLE public.actividad (
 );
 
 
---
--- Name: actividad_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
+
 
 CREATE SEQUENCE public.actividad_id_seq
     AS integer
@@ -51,16 +37,12 @@ CREATE SEQUENCE public.actividad_id_seq
     CACHE 1;
 
 
---
--- Name: actividad_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
+
 
 ALTER SEQUENCE public.actividad_id_seq OWNED BY public.actividad.id;
 
 
---
--- Name: citas; Type: TABLE; Schema: public; Owner: -
---
+
 
 CREATE TABLE public.citas (
     id integer NOT NULL,
@@ -77,9 +59,6 @@ CREATE TABLE public.citas (
 );
 
 
---
--- Name: citas_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
 
 CREATE SEQUENCE public.citas_id_seq
     AS integer
@@ -90,16 +69,12 @@ CREATE SEQUENCE public.citas_id_seq
     CACHE 1;
 
 
---
--- Name: citas_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
+
 
 ALTER SEQUENCE public.citas_id_seq OWNED BY public.citas.id;
 
 
---
--- Name: configuracion; Type: TABLE; Schema: public; Owner: -
---
+
 
 CREATE TABLE public.configuracion (
     clave character varying(60) NOT NULL,
@@ -107,9 +82,7 @@ CREATE TABLE public.configuracion (
 );
 
 
---
--- Name: evoluciones; Type: TABLE; Schema: public; Owner: -
---
+
 
 CREATE TABLE public.evoluciones (
     id integer NOT NULL,
@@ -123,9 +96,7 @@ CREATE TABLE public.evoluciones (
 );
 
 
---
--- Name: evoluciones_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
+
 
 CREATE SEQUENCE public.evoluciones_id_seq
     AS integer
@@ -136,16 +107,11 @@ CREATE SEQUENCE public.evoluciones_id_seq
     CACHE 1;
 
 
---
--- Name: evoluciones_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
 
 ALTER SEQUENCE public.evoluciones_id_seq OWNED BY public.evoluciones.id;
 
 
---
--- Name: fichas_admision; Type: TABLE; Schema: public; Owner: -
---
+
 
 CREATE TABLE public.fichas_admision (
     id integer NOT NULL,
@@ -160,10 +126,6 @@ CREATE TABLE public.fichas_admision (
 );
 
 
---
--- Name: fichas_admision_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
 CREATE SEQUENCE public.fichas_admision_id_seq
     AS integer
     START WITH 1
@@ -173,16 +135,9 @@ CREATE SEQUENCE public.fichas_admision_id_seq
     CACHE 1;
 
 
---
--- Name: fichas_admision_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
 ALTER SEQUENCE public.fichas_admision_id_seq OWNED BY public.fichas_admision.id;
 
 
---
--- Name: historias; Type: TABLE; Schema: public; Owner: -
---
 
 CREATE TABLE public.historias (
     id integer NOT NULL,
@@ -199,9 +154,6 @@ CREATE TABLE public.historias (
 );
 
 
---
--- Name: historias_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
 
 CREATE SEQUENCE public.historias_id_seq
     AS integer
@@ -212,16 +164,9 @@ CREATE SEQUENCE public.historias_id_seq
     CACHE 1;
 
 
---
--- Name: historias_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
 ALTER SEQUENCE public.historias_id_seq OWNED BY public.historias.id;
 
 
---
--- Name: odontogramas; Type: TABLE; Schema: public; Owner: -
---
 
 CREATE TABLE public.odontogramas (
     id integer NOT NULL,
@@ -233,10 +178,6 @@ CREATE TABLE public.odontogramas (
 );
 
 
---
--- Name: odontogramas_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
 CREATE SEQUENCE public.odontogramas_id_seq
     AS integer
     START WITH 1
@@ -246,16 +187,11 @@ CREATE SEQUENCE public.odontogramas_id_seq
     CACHE 1;
 
 
---
--- Name: odontogramas_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
 
 ALTER SEQUENCE public.odontogramas_id_seq OWNED BY public.odontogramas.id;
 
 
---
--- Name: pacientes; Type: TABLE; Schema: public; Owner: -
---
+
 
 CREATE TABLE public.pacientes (
     id integer NOT NULL,
@@ -277,9 +213,7 @@ CREATE TABLE public.pacientes (
 );
 
 
---
--- Name: pacientes_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
+
 
 CREATE SEQUENCE public.pacientes_id_seq
     AS integer
@@ -290,16 +224,10 @@ CREATE SEQUENCE public.pacientes_id_seq
     CACHE 1;
 
 
---
--- Name: pacientes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
+
 
 ALTER SEQUENCE public.pacientes_id_seq OWNED BY public.pacientes.id;
 
-
---
--- Name: tratamientos; Type: TABLE; Schema: public; Owner: -
---
 
 CREATE TABLE public.tratamientos (
     id integer NOT NULL,
@@ -314,9 +242,7 @@ CREATE TABLE public.tratamientos (
 );
 
 
---
--- Name: tratamientos_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
+
 
 CREATE SEQUENCE public.tratamientos_id_seq
     AS integer
@@ -327,16 +253,10 @@ CREATE SEQUENCE public.tratamientos_id_seq
     CACHE 1;
 
 
---
--- Name: tratamientos_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
 
 ALTER SEQUENCE public.tratamientos_id_seq OWNED BY public.tratamientos.id;
 
 
---
--- Name: usuarios; Type: TABLE; Schema: public; Owner: -
---
 
 CREATE TABLE public.usuarios (
     id integer NOT NULL,
@@ -352,9 +272,6 @@ CREATE TABLE public.usuarios (
 );
 
 
---
--- Name: usuarios_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
 
 CREATE SEQUENCE public.usuarios_id_seq
     AS integer
@@ -365,88 +282,52 @@ CREATE SEQUENCE public.usuarios_id_seq
     CACHE 1;
 
 
---
--- Name: usuarios_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
+
 
 ALTER SEQUENCE public.usuarios_id_seq OWNED BY public.usuarios.id;
 
 
---
--- Name: actividad id; Type: DEFAULT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.actividad ALTER COLUMN id SET DEFAULT nextval('public.actividad_id_seq'::regclass);
-
-
---
--- Name: citas id; Type: DEFAULT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.citas ALTER COLUMN id SET DEFAULT nextval('public.citas_id_seq'::regclass);
 
 
---
--- Name: evoluciones id; Type: DEFAULT; Schema: public; Owner: -
---
-
 ALTER TABLE ONLY public.evoluciones ALTER COLUMN id SET DEFAULT nextval('public.evoluciones_id_seq'::regclass);
 
 
---
--- Name: fichas_admision id; Type: DEFAULT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.fichas_admision ALTER COLUMN id SET DEFAULT nextval('public.fichas_admision_id_seq'::regclass);
 
 
---
--- Name: historias id; Type: DEFAULT; Schema: public; Owner: -
---
-
 ALTER TABLE ONLY public.historias ALTER COLUMN id SET DEFAULT nextval('public.historias_id_seq'::regclass);
 
 
---
--- Name: odontogramas id; Type: DEFAULT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.odontogramas ALTER COLUMN id SET DEFAULT nextval('public.odontogramas_id_seq'::regclass);
 
 
---
--- Name: pacientes id; Type: DEFAULT; Schema: public; Owner: -
---
+
 
 ALTER TABLE ONLY public.pacientes ALTER COLUMN id SET DEFAULT nextval('public.pacientes_id_seq'::regclass);
 
 
---
--- Name: tratamientos id; Type: DEFAULT; Schema: public; Owner: -
---
+
 
 ALTER TABLE ONLY public.tratamientos ALTER COLUMN id SET DEFAULT nextval('public.tratamientos_id_seq'::regclass);
 
 
---
--- Name: usuarios id; Type: DEFAULT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.usuarios ALTER COLUMN id SET DEFAULT nextval('public.usuarios_id_seq'::regclass);
 
 
---
--- Data for Name: actividad; Type: TABLE DATA; Schema: public; Owner: -
---
 
 INSERT INTO public.actividad VALUES (1, 2, 'Registró una historia clínica para Ana Flores', 'historias', '2026-11-29 14:48:12.471263');
 INSERT INTO public.actividad VALUES (2, 1, 'Nueva cita agendada para Pablo Lima', 'agenda', '2026-11-29 14:25:12.471292');
 INSERT INTO public.actividad VALUES (3, 3, 'Ana Flores inició sesión', 'acceso', '2026-11-29 12:00:12.471302');
 
 
---
--- Data for Name: citas; Type: TABLE DATA; Schema: public; Owner: -
---
+
 
 INSERT INTO public.citas VALUES (1, 1, '2026-11-23', '09:00', 30, 'Limpieza', 'Periodoncia', 'confirmada', NULL, false, '2026-11-29 15:00:12.477138');
 INSERT INTO public.citas VALUES (2, 2, '2026-11-24', '10:30', 30, 'Control', 'Operatoria', 'espera', NULL, false, '2026-11-29 15:00:12.477141');
@@ -465,44 +346,23 @@ INSERT INTO public.citas VALUES (14, 6, '2026-11-04', '10:00', 30, 'Consulta', '
 INSERT INTO public.citas VALUES (15, 1, '2026-12-08', '09:00', 30, 'Control y limpieza dental', 'Periodoncia', 'confirmada', NULL, false, '2026-11-29 15:00:12.483735');
 
 
---
--- Data for Name: configuracion; Type: TABLE DATA; Schema: public; Owner: -
---
 
-
-
---
--- Data for Name: evoluciones; Type: TABLE DATA; Schema: public; Owner: -
---
 
 INSERT INTO public.evoluciones VALUES (1, 1, '2026-11-24', '—', 'Evaluación inicial', 'Se completa historia clínica y odontograma.', 'Uso de hilo dental diario.', '2026-11-29 15:00:12.485146');
 INSERT INTO public.evoluciones VALUES (2, 1, '2026-09-30', '36', 'Control endodoncia', 'Pieza asintomática, sin signos de reinfección.', NULL, '2026-11-29 15:00:12.485149');
 
 
---
--- Data for Name: fichas_admision; Type: TABLE DATA; Schema: public; Owner: -
---
 
 INSERT INTO public.fichas_admision VALUES (1, '6323', 6, '2026-11-04', NULL, 'Dr. Andrés Mamani', '{"motivo": "Quiero que me limpien los dientes", "enfermedad_actual": "Paciente refiere no presentar odontalgia. Frecuencia de cepillado 1 vez al d\u00eda.", "estado_fisico": "Bueno", "peso": "78", "temperatura": "36.5", "pulso": "74", "presion": "97/55", "fr": "18", "asimetria": "NO", "cambio_color": "NO", "abultamiento": "NO", "ganglios": "No palpables", "atm_ruidos": "SI", "atm_tipo": "Unilaterales", "atm_obs": "Chasquidos", "mucosa_bucal": "Sin alteraciones aparentes", "mucosa_gingival": "Con alteraciones", "calculos": "NO", "diagnostico": "Patolog\u00eda periodontal", "area_derivada": ["Periodoncia"]}', '{}', '2026-11-29 15:00:12.486339');
 
 
---
--- Data for Name: historias; Type: TABLE DATA; Schema: public; Owner: -
---
 
 INSERT INTO public.historias VALUES (1, '3139', 1, '2026-11-24', 'Historia Clínica', 'Univ. J. Condori', 'Dr. Andrés Mamani', '{"motivo": "Control y limpieza dental", "enfermedad_actual": "Paciente refiere sensibilidad al fr\u00edo en pieza 16 desde hace dos semanas. Cepillado 2 veces al d\u00eda.", "ap": {"0": {"sn": "NO", "obs": "", "fam": ""}, "2": {"sn": "NO", "obs": "", "fam": "Madre hipertensa"}}, "preguntas": {"1": {"sn": "NO", "obs": ""}}, "estado_salud": "Bueno", "estado_nutricional": "Normal", "hidratacion": "Normohidrataci\u00f3n", "peso": "58", "talla": "1.60", "temperatura": "36.5", "pulso": "72", "presion": "120/80", "fr": "18", "perfil": "Recto", "higiene": "Regular", "alergia_anestesia": "NO", "dieta": ["Balanceada"], "gl_0": "Permeable", "gl_1": "Permeable", "gl_2": "Permeable", "gl_3": "Permeable", "diagnostico": "Caries dental en pieza 16 (oclusal y mesial). Gingivitis leve asociada a placa.", "plan": "Profilaxis y destartraje. Restauraci\u00f3n con resina en pieza 16. Control en 6 meses.", "derivacion": ["Periodoncia", "Operatoria"]}', '{"16": {"estado": "", "caras": {"O": "caries", "M": "caries"}, "obs": "Caries oclusal profunda"}, "26": {"estado": "", "caras": {"O": "obturado"}, "obs": ""}, "36": {"estado": "endodoncia", "caras": {"O": "obturado", "D": "obturado"}, "obs": "Tratamiento de conducto 2024"}, "46": {"estado": "corona", "caras": {}, "obs": ""}, "18": {"estado": "ausente", "caras": {}, "obs": ""}, "38": {"estado": "extraccion", "caras": {}, "obs": "Tercer molar semi-incluido"}, "14": {"estado": "", "caras": {"V": "sellante"}, "obs": ""}}', '2026-11-29 15:00:12.487418', '2026-11-29 15:00:12.48742');
 
 
---
--- Data for Name: odontogramas; Type: TABLE DATA; Schema: public; Owner: -
---
 
 INSERT INTO public.odontogramas VALUES (1, 1, '{"16": {"estado": "", "caras": {"O": "caries", "M": "caries"}, "obs": "Caries oclusal profunda"}, "26": {"estado": "", "caras": {"O": "obturado"}, "obs": ""}, "36": {"estado": "endodoncia", "caras": {"O": "obturado", "D": "obturado"}, "obs": "Tratamiento de conducto 2024"}, "46": {"estado": "corona", "caras": {}, "obs": ""}, "18": {"estado": "ausente", "caras": {}, "obs": ""}, "38": {"estado": "extraccion", "caras": {}, "obs": "Tercer molar semi-incluido"}, "14": {"estado": "", "caras": {"V": "sellante"}, "obs": ""}}', false, 'Higiene regular. Control en 6 meses.', '2026-11-29 15:00:12.488338');
 
-
---
--- Data for Name: pacientes; Type: TABLE DATA; Schema: public; Owner: -
---
 
 INSERT INTO public.pacientes VALUES (1, 3, 'Ana', 'Flores', '4567214', '1992-03-14', 'F', 'Soltera', 'Universitario', 'Contadora', 'El Alto, zona Villa Esperanza', '71234210', 'Familiar directo', '70011223', true, '2026-11-29 15:00:12.46867');
 INSERT INTO public.pacientes VALUES (2, NULL, 'Carlos', 'Rojas', '5521582', '1985-07-02', 'M', 'Casado', 'Técnico', 'Electricista', 'El Alto, zona Villa Esperanza', '71891183', 'Familiar directo', '70011223', true, '2026-11-29 15:00:12.468673');
@@ -512,9 +372,6 @@ INSERT INTO public.pacientes VALUES (5, NULL, 'Lucía', 'Soto', '8122443', '1996
 INSERT INTO public.pacientes VALUES (6, NULL, 'Pablo', 'Lima', '3920887', '1969-09-12', 'M', 'Casado', 'Primaria', 'Sastre', 'El Alto, zona Villa Esperanza', '71122652', 'Familiar directo', '70011223', true, '2026-11-29 15:00:12.468675');
 
 
---
--- Data for Name: tratamientos; Type: TABLE DATA; Schema: public; Owner: -
---
 
 INSERT INTO public.tratamientos VALUES (1, 1, 'Periodoncia', '—', 'Profilaxis y destartraje', 'en_curso', 2, 150, '2026-11-29 15:00:12.489559');
 INSERT INTO public.tratamientos VALUES (2, 1, 'Operatoria', '16', 'Restauración con resina (O-M)', 'planificado', 1, 200, '2026-11-29 15:00:12.489562');
@@ -522,255 +379,142 @@ INSERT INTO public.tratamientos VALUES (3, 1, 'Endodoncia', '36', 'Tratamiento d
 INSERT INTO public.tratamientos VALUES (4, 6, 'Periodoncia', '—', 'Raspado y alisado radicular', 'planificado', 2, 250, '2026-11-29 15:00:12.489563');
 
 
---
--- Data for Name: usuarios; Type: TABLE DATA; Schema: public; Owner: -
---
 
 INSERT INTO public.usuarios VALUES (1, 'admin@clinica.com', 'scrypt:32768:8:1$Fv9CJ2b7Jmqnnbwb$7d7e74c02afcde5266ea50cbe4fa6288526033246f88cff6408062b830c27ea975293592b4ba5b5e59c8db34e16cafcbab2e5bba485b0d1f91866f18986d4348', 'admin', 'Valeria Rocha', '70000001', NULL, true, '2026-11-29 15:00:12.465525', NULL);
 INSERT INTO public.usuarios VALUES (2, 'doctor@clinica.com', 'scrypt:32768:8:1$5Uu4kqJVh99zHQTa$3e5b990acede74131070c2b7321df22431efae89c0388f94548b1d516edf198cbac394576fe19abd7028be5c6185ab12aa1ba1a0f39604ed36026e983d778eb8', 'doctor', 'Dr. Andrés Mamani', '70000002', 'Odontología general', true, '2026-11-29 15:00:12.465532', NULL);
 INSERT INTO public.usuarios VALUES (3, 'paciente@clinica.com', 'scrypt:32768:8:1$ADvZbE0PPMxzyHmU$89682926ba39abce408ca2942bf84e375fcad235bbe4bae7e0cd42423bac9493eeed2b62c72778dc0df1aba970aa0e91e6f9b381db1efe17afc2226775294eba', 'paciente', 'Ana Flores', '71234210', NULL, true, '2026-11-29 15:00:12.465533', NULL);
 
 
---
--- Name: actividad_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
-
 SELECT pg_catalog.setval('public.actividad_id_seq', 3, true);
 
-
---
--- Name: citas_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
 
 SELECT pg_catalog.setval('public.citas_id_seq', 15, true);
 
 
---
--- Name: evoluciones_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
 
 SELECT pg_catalog.setval('public.evoluciones_id_seq', 2, true);
 
 
---
--- Name: fichas_admision_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
 
 SELECT pg_catalog.setval('public.fichas_admision_id_seq', 1, true);
 
 
---
--- Name: historias_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
+
 
 SELECT pg_catalog.setval('public.historias_id_seq', 1, true);
 
 
---
--- Name: odontogramas_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
+
 
 SELECT pg_catalog.setval('public.odontogramas_id_seq', 1, true);
 
 
---
--- Name: pacientes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
 
 SELECT pg_catalog.setval('public.pacientes_id_seq', 6, true);
 
 
---
--- Name: tratamientos_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
 
 SELECT pg_catalog.setval('public.tratamientos_id_seq', 4, true);
 
 
---
--- Name: usuarios_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
 
 SELECT pg_catalog.setval('public.usuarios_id_seq', 3, true);
 
 
---
--- Name: actividad actividad_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.actividad
     ADD CONSTRAINT actividad_pkey PRIMARY KEY (id);
 
 
---
--- Name: citas citas_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.citas
     ADD CONSTRAINT citas_pkey PRIMARY KEY (id);
 
 
---
--- Name: configuracion configuracion_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
 ALTER TABLE ONLY public.configuracion
     ADD CONSTRAINT configuracion_pkey PRIMARY KEY (clave);
 
 
---
--- Name: evoluciones evoluciones_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.evoluciones
     ADD CONSTRAINT evoluciones_pkey PRIMARY KEY (id);
 
 
---
--- Name: fichas_admision fichas_admision_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
 ALTER TABLE ONLY public.fichas_admision
     ADD CONSTRAINT fichas_admision_pkey PRIMARY KEY (id);
 
-
---
--- Name: historias historias_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.historias
     ADD CONSTRAINT historias_pkey PRIMARY KEY (id);
 
 
---
--- Name: odontogramas odontogramas_paciente_id_key; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.odontogramas
     ADD CONSTRAINT odontogramas_paciente_id_key UNIQUE (paciente_id);
 
 
---
--- Name: odontogramas odontogramas_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.odontogramas
     ADD CONSTRAINT odontogramas_pkey PRIMARY KEY (id);
 
 
---
--- Name: pacientes pacientes_ci_key; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.pacientes
     ADD CONSTRAINT pacientes_ci_key UNIQUE (ci);
-
-
---
--- Name: pacientes pacientes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.pacientes
     ADD CONSTRAINT pacientes_pkey PRIMARY KEY (id);
 
 
---
--- Name: pacientes pacientes_usuario_id_key; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.pacientes
     ADD CONSTRAINT pacientes_usuario_id_key UNIQUE (usuario_id);
 
 
---
--- Name: tratamientos tratamientos_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
 ALTER TABLE ONLY public.tratamientos
     ADD CONSTRAINT tratamientos_pkey PRIMARY KEY (id);
 
 
---
--- Name: usuarios usuarios_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
 ALTER TABLE ONLY public.usuarios
     ADD CONSTRAINT usuarios_pkey PRIMARY KEY (id);
 
-
---
--- Name: ix_usuarios_email; Type: INDEX; Schema: public; Owner: -
---
-
 CREATE UNIQUE INDEX ix_usuarios_email ON public.usuarios USING btree (email);
 
-
---
--- Name: actividad actividad_usuario_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.actividad
     ADD CONSTRAINT actividad_usuario_id_fkey FOREIGN KEY (usuario_id) REFERENCES public.usuarios(id);
 
 
---
--- Name: citas citas_paciente_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
 ALTER TABLE ONLY public.citas
     ADD CONSTRAINT citas_paciente_id_fkey FOREIGN KEY (paciente_id) REFERENCES public.pacientes(id);
 
 
---
--- Name: evoluciones evoluciones_paciente_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.evoluciones
     ADD CONSTRAINT evoluciones_paciente_id_fkey FOREIGN KEY (paciente_id) REFERENCES public.pacientes(id);
 
 
---
--- Name: fichas_admision fichas_admision_paciente_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.fichas_admision
     ADD CONSTRAINT fichas_admision_paciente_id_fkey FOREIGN KEY (paciente_id) REFERENCES public.pacientes(id);
 
 
---
--- Name: historias historias_paciente_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
 ALTER TABLE ONLY public.historias
     ADD CONSTRAINT historias_paciente_id_fkey FOREIGN KEY (paciente_id) REFERENCES public.pacientes(id);
 
 
---
--- Name: odontogramas odontogramas_paciente_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.odontogramas
     ADD CONSTRAINT odontogramas_paciente_id_fkey FOREIGN KEY (paciente_id) REFERENCES public.pacientes(id);
 
 
---
--- Name: pacientes pacientes_usuario_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
 ALTER TABLE ONLY public.pacientes
     ADD CONSTRAINT pacientes_usuario_id_fkey FOREIGN KEY (usuario_id) REFERENCES public.usuarios(id);
 
-
---
--- Name: tratamientos tratamientos_paciente_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.tratamientos
     ADD CONSTRAINT tratamientos_paciente_id_fkey FOREIGN KEY (paciente_id) REFERENCES public.pacientes(id);
 
 
---
--- PostgreSQL database dump complete
---
 
 
