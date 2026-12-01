@@ -1,4 +1,4 @@
-"""Datos iniciales de demostración (todos ficticios)."""
+
 from datetime import date, timedelta, datetime
 
 import click
@@ -129,7 +129,7 @@ def sembrar(forzar=False):
 @click.command("seed")
 @with_appcontext
 def seed_command():
-    """Borra la base de datos y carga los datos de demostración."""
+  
     db.drop_all()
     db.create_all()
     sembrar(forzar=True)
@@ -137,10 +137,10 @@ def seed_command():
     click.echo("Base de datos reiniciada con datos de demostración.")
 
 
-# ---------------------------------------------------------------------------
+
 # Pacientes adicionales (ficticios). Se agregan solo si aún no existen (por CI),
-# así también se cargan en una base ya desplegada sin duplicar datos.
-# ---------------------------------------------------------------------------
+
+
 PACIENTES_EXTRA = [
     ("María José", "Mamani Choque", "6834512", date(1990, 4, 18), "F", "Casada", "Universitario", "Profesora", "71548823", "El Alto, zona 16 de Julio"),
     ("Jorge Luis", "Condori Apaza", "5938471", date(1983, 8, 25), "M", "Casado", "Técnico", "Mecánico", "72019934", "El Alto, Ciudad Satélite"),
@@ -191,7 +191,7 @@ _HORAS = ["08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "14:00"
 
 
 def completar_pacientes():
-    """Agrega los pacientes de PACIENTES_EXTRA que falten, con su historial de citas y tratamientos."""
+    
     try:
         existentes = {ci for (ci,) in db.session.query(Paciente.ci).all()}
     except Exception:
@@ -212,7 +212,7 @@ def completar_pacientes():
                      creado=datetime.combine(hoy - timedelta(days=200 - idx * 6), datetime.min.time()))
         db.session.add(p)
 
-        # Niños → odontopediatría; resto rota entre las áreas
+       
         if edad < 13:
             at = _ATENCIONES[4]
         else:
@@ -221,16 +221,16 @@ def completar_pacientes():
                 at = _ATENCIONES[0]
         area, motivo, trat, pieza, ses, costo = at
 
-        # Primera consulta e historia (pasado)
+       
         f1 = hoy - timedelta(days=150 - idx * 4)
         db.session.add(Cita(paciente=p, fecha=f1, hora=_HORAS[idx % len(_HORAS)], motivo="Evaluación inicial",
                             area="Historia Clínica", estado="atendida"))
-        # Atención de la especialidad (pasado)
+        
         f2 = f1 + timedelta(days=7 + idx % 5)
         if f2 < hoy:
             db.session.add(Cita(paciente=p, fecha=f2, hora=_HORAS[(idx + 3) % len(_HORAS)], motivo=motivo,
                                 area=area, estado="atendida"))
-        # Unos 2 de cada 3 tienen una próxima cita
+       
         if idx % 3 != 2:
             f3 = hoy + timedelta(days=1 + (idx * 2) % 20)
             if f3.weekday() == 6:  # domingo
