@@ -19,7 +19,7 @@ def proteger():
 
 def yo():
     p = current_user.paciente
-    if not p:  # cuenta sin expediente (caso raro): se crea uno básico
+    if not p:  
         partes = current_user.nombre.split(" ", 1)
         p = Paciente(usuario=current_user, nombres=partes[0], apellidos=partes[1] if len(partes) > 1 else "")
         db.session.add(p)
