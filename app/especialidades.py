@@ -1,4 +1,4 @@
-"""Contenido informativo de cada especialidad (sitio público)."""
+
 
 ESPECIALIDADES = [
     {
