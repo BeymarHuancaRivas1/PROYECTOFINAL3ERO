@@ -1,4 +1,4 @@
-"""Cálculos y exportaciones para el reporte individual de cada paciente."""
+
 import csv
 import io
 from collections import Counter
