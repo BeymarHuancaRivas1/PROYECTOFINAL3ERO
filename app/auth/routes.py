@@ -68,7 +68,7 @@ def registro():
                     telefono=f.get("telefono"))
         u.set_password(f["password"])
         db.session.add(u)
-        if existente:  # el doctor ya lo había registrado: se vincula su expediente
+        if existente: 
             existente.usuario = u
         else:
             db.session.add(Paciente(usuario=u, nombres=f["nombres"].strip(), apellidos=f["apellidos"].strip(),
