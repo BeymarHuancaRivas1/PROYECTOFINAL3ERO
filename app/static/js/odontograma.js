@@ -1,5 +1,4 @@
-/* Odontograma interactivo · 5 superficies por pieza (V, L/P, M, D, O)
-   Datos: { "16": { "estado": "corona", "caras": { "O": "caries" }, "obs": "" } } */
+
 window.Odontograma = window.Odontograma || (function () {
   const CARAS_TXT = { V: 'Vestibular', L: 'Lingual / Palatino', M: 'Mesial', D: 'Distal', O: 'Oclusal / Incisal' };
   const CARA_EST = { '': 'Sano', caries: 'Caries', obturado: 'Obturado', sellante: 'Sellante', defectuosa: 'Rest. defectuosa' };
@@ -17,7 +16,7 @@ window.Odontograma = window.Odontograma || (function () {
     return `${(temp ? tmp : perm)[p]} ${lado}${temp ? ' (temporal)' : ''}`;
   }
 
-  // Traduce la región dibujada a la cara anatómica según el cuadrante
+
   function regionACara(n, r) {
     const q = Math.floor(n / 10), sup = [1, 2, 5, 6].includes(q), izqGrafico = [1, 4, 5, 8].includes(q);
     if (r === 'center') return 'O';
