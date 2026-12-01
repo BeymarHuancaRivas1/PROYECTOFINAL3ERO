@@ -1,5 +1,4 @@
-/* Descarga de documentos en PDF (html2pdf.js) con formato institucional:
-   A4, márgenes de documento, pie con nombre de la clínica y numeración "Página X de Y". */
+
 function descargarPDF(selector, nombre, boton) {
   const el = document.querySelector(selector);
   if (!el || typeof html2pdf === 'undefined') { window.print(); return; }
