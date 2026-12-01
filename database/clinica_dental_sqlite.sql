@@ -1,5 +1,4 @@
--- Base de datos del Sistema de Gestión Clínica Odontológica (SQLite)
--- Uso: sqlite3 clinica.db < clinica_dental_sqlite.sql
+
 BEGIN TRANSACTION;
 CREATE TABLE actividad (
 	id INTEGER NOT NULL, 
