@@ -44,7 +44,7 @@ def _siguiente_numero(modelo, inicio):
     return str(inicio + ultimo + 1)
 
 
-# ------------------------------------------------------------------ Inicio
+
 @bp.route("/")
 def inicio():
     hoy = date.today()
@@ -68,7 +68,7 @@ def inicio():
                            ayer=ayer, actividad=actividad, proximas=proximas, hoy=hoy)
 
 
-# ------------------------------------------------------------------ Agenda
+
 @bp.route("/agenda")
 def agenda():
     hoy = date.today()
@@ -143,7 +143,6 @@ def solicitudes():
     return render_template("doctor/solicitudes.html", citas=pendientes)
 
 
-# ------------------------------------------------------------------ Pacientes
 @bp.route("/pacientes")
 def pacientes():
     q = request.args.get("q", "").strip()
@@ -211,7 +210,6 @@ def paciente_editar(pid):
     return render_template("doctor/paciente_form.html", p=p, f={})
 
 
-# ------------------------------------------------------------------ Expediente
 @bp.route("/pacientes/<int:pid>")
 def expediente(pid):
     p = _paciente(pid)
@@ -223,7 +221,7 @@ def expediente(pid):
                            ultima_ficha=ultima_ficha, HISTORIA=HISTORIA, completitud=completitud, hoy=date.today())
 
 
-# ------------------------------------------------------------------ Historia clínica (Capítulo I)
+
 @bp.route("/historias")
 def historias():
     q = request.args.get("q", "").strip()
@@ -289,7 +287,7 @@ def historia_ver(hid):
                            pct=completitud(HISTORIA, h.datos), editable=True)
 
 
-# ------------------------------------------------------------------ Ficha de admisión
+
 @bp.route("/pacientes/<int:pid>/ficha/nueva", methods=["GET", "POST"])
 def ficha_nueva(pid):
     return _ficha_form(_paciente(pid), None)
@@ -330,7 +328,7 @@ def ficha_ver(fid):
     return render_template("clinico/ficha_ver.html", fi=fi, p=fi.paciente, FICHA=FICHA, editable=True)
 
 
-# ------------------------------------------------------------------ Odontograma
+
 @bp.route("/odontograma")
 def odontogramas():
     q = request.args.get("q", "").strip()
@@ -357,7 +355,6 @@ def odontograma(pid):
     return render_template("doctor/odontograma.html", p=p, odo=odo)
 
 
-# ------------------------------------------------------------------ Evoluciones y tratamientos
 @bp.route("/pacientes/<int:pid>/evoluciones", methods=["POST"])
 def evolucion_nueva(pid):
     p = _paciente(pid)
@@ -415,7 +412,7 @@ def tratamiento_estado(tid):
     return redirect(request.referrer or url_for("doctor.tratamientos"))
 
 
-# ------------------------------------------------------------------ Reportes por paciente
+
 @bp.route("/reportes")
 def reportes():
     from app.clinico.reportes import resumen
