@@ -1,8 +1,4 @@
-/* =========================================================
-   Documentos clínicos (vista, impresión y PDF)
-   Formato institucional: hoja blanca, membrete, tablas con borde,
-   tipografía serena en negro/gris, sin colores decorativos.
-   ========================================================= */
+
 .doc{
   --ink:#111827; --ink-2:#374151; --ink-3:#6B7280; --rule:#9CA3AF; --rule-2:#D1D5DB; --fill:#F3F4F6;
   background:#fff; color:var(--ink); border:1px solid var(--line); box-shadow:0 1px 3px rgba(16,24,40,.08);
@@ -10,7 +6,6 @@
 }
 .doc h1,.doc h2,.doc h3{color:var(--ink);letter-spacing:0}
 
-/* --- Membrete --- */
 .doc-head{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
 .doc-logo .brand-logo{width:46px;height:46px;border-radius:4px;background:#fff;border:1.5px solid var(--ink)}
 .doc-logo .brand-logo svg{stroke:var(--ink);width:28px;height:28px}
@@ -25,7 +20,7 @@
 .doc-title{text-align:center;font-size:14.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--rule-2)}
 .doc-title small{display:block;font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--ink-3);margin-top:2px;text-transform:none}
 
-/* --- Bloques: las "tarjetas" se vuelven secciones planas --- */
+
 .doc .card{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin-bottom:16px!important}
 .doc .grid{gap:12px}
 .doc .section-title,.doc h3.mb-3,.doc h3.mb-2,.doc .card > h3{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);
@@ -36,7 +31,7 @@
 .doc .section-title .n::after{content:"."}
 .doc .section-title .badge{float:right}
 
-/* --- Datos tipo formulario --- */
+
 .doc .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
 .doc .tile{background:none;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);border-radius:0;padding:4px 8px}
 .doc .tile .k{font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3)}
@@ -48,18 +43,18 @@
 .doc .data-view .dv-row:first-of-type{border-top:1px solid var(--rule-2)}
 .doc .muted{color:var(--ink-3)!important}
 
-/* --- Tablas --- */
+
 .doc .table{font-size:11.5px;border:1px solid var(--rule)}
 .doc .table th{background:var(--fill);color:var(--ink-2);font-size:10px;letter-spacing:.04em;padding:5px 7px;border:1px solid var(--rule)}
 .doc .table td{padding:5px 7px;border:1px solid var(--rule-2);color:var(--ink)}
 .doc .table tbody tr:hover td{background:none}
 .doc .table b{font-weight:600}
 
-/* --- Etiquetas: texto sobrio, sin color --- */
+
 .doc .badge,.doc .st{background:none!important;border:1px solid var(--rule)!important;color:var(--ink)!important;border-radius:2px;padding:1px 6px;font-size:10.5px;font-weight:600;box-shadow:none}
 .doc .st::before{display:none}
 
-/* --- Indicadores del reporte --- */
+
 .doc .grid.g-4{gap:0;border-left:1px solid var(--rule);border-top:1px solid var(--rule)}
 .doc .stat{border:0!important;border-right:1px solid var(--rule)!important;border-bottom:1px solid var(--rule)!important;padding:6px 10px!important;margin:0!important}
 .doc .stat .ic{display:none}
@@ -75,12 +70,12 @@
 .doc .doc-patient{border:1px solid var(--rule);padding:8px 10px;margin-bottom:16px}
 .doc .doc-patient h2{font-size:15px;font-weight:700}
 
-/* --- Odontograma en documento --- */
+
 .doc .odo-half.l{border-right-color:var(--ink)}.doc .odo-sep{border-top-color:var(--ink)}
 .doc .tooth .num{color:var(--ink-2)}
 .doc .legend{color:var(--ink-2);font-size:10.5px;justify-content:center}
 
-/* --- Separadores de anexos y pie --- */
+
 .doc-annex{border:1px solid var(--ink);padding:8px 12px;margin:0 0 14px;text-align:center}
 .doc-annex b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
 .doc-annex span{font-size:11px;color:var(--ink-3)}
@@ -90,10 +85,10 @@
 .doc-sign small{display:block;color:var(--ink-3);font-size:10px}
 .doc-foot{margin-top:18px;padding-top:6px;border-top:1px solid var(--rule-2);font-size:9.5px;color:var(--ink-3);display:flex;justify-content:space-between;gap:10px}
 
-/* --- Barra de acciones sobre el documento --- */
+
 .doc-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 
-/* --- Generación de PDF: el documento ocupa el ancho útil de la hoja A4 (≈695px) --- */
+
 .pdf-mode .doc{width:auto;max-width:none;border:0;box-shadow:none;padding:0;margin:0;font-size:11.5px}
 .pdf-mode .doc .odo-half{gap:2px;padding:0 6px}
 .pdf-mode .doc .tooth{width:34px}.pdf-mode .doc .tooth svg{width:30px;height:30px}.pdf-mode .doc .tooth.temp svg{width:26px;height:26px}
