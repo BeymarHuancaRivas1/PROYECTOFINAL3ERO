@@ -1,15 +1,4 @@
-"""Esquemas de los formularios clínicos.
 
-Reproducen, en el mismo orden, los formularios en papel de la Clínica Odontológica UPEA:
-  * HISTORIA  -> "Capítulo I · Historia Clínica" (secciones 1 a 10)
-  * FICHA     -> "Clínica de Admisión · Ficha Odontológica"
-
-Tipos de campo:
-  text, textarea, date, num (con unidad 'u'), radio (opciones 'o'),
-  checks (varias opciones 'o'), sino (filas 'filas' con SI/NO + observación),
-  patologicos (filas con SI/NO + observación + familiares)
-'w' = ancho en la grilla (1 a 4 columnas)
-"""
 
 from app.models import AREAS
 
@@ -167,7 +156,7 @@ FICHA = [
 
 
 def leer_formulario(esquema, form):
-    """Convierte request.form en un dict según el esquema."""
+   
     datos = {}
     for sec in esquema:
         for c in sec["campos"]:
@@ -188,7 +177,7 @@ def leer_formulario(esquema, form):
 
 
 def completitud(esquema, datos):
-    """Porcentaje aproximado de campos llenados (para mostrar progreso)."""
+  
     total = llenos = 0
     for sec in esquema:
         for c in sec["campos"]:
