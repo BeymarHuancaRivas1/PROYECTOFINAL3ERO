@@ -149,8 +149,7 @@ class Cita(db.Model):
 
 
 class HistoriaClinica(db.Model):
-    """Capítulo I – Historia clínica completa. Las secciones se guardan en JSON
-    siguiendo el esquema de app/clinico/esquemas.py (mismo orden que el formulario en papel)."""
+   
     __tablename__ = "historias"
     id = db.Column(db.Integer, primary_key=True)
     numero = db.Column(db.String(20))
@@ -168,7 +167,7 @@ class HistoriaClinica(db.Model):
 
 
 class FichaAdmision(db.Model):
-    """Clínica de admisión – Ficha odontológica (formulario corto de ingreso)."""
+
     __tablename__ = "fichas_admision"
     id = db.Column(db.Integer, primary_key=True)
     numero = db.Column(db.String(20))
@@ -184,8 +183,7 @@ class FichaAdmision(db.Model):
 
 
 class Odontograma(db.Model):
-    """Odontograma vigente del paciente.
-    datos = {"16": {"estado": "corona", "caras": {"O": "caries", "M": "obturado"}, "obs": "..."}, ...}"""
+  
     __tablename__ = "odontogramas"
     id = db.Column(db.Integer, primary_key=True)
     paciente_id = db.Column(db.Integer, db.ForeignKey("pacientes.id"), unique=True, nullable=False)
@@ -231,7 +229,7 @@ class Tratamiento(db.Model):
 
 
 class Actividad(db.Model):
-    """Bitácora del sistema (visible para el administrador)."""
+   
     __tablename__ = "actividad"
     id = db.Column(db.Integer, primary_key=True)
     usuario_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"))
